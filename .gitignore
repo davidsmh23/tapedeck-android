@@ -4,3 +4,6 @@ local.properties
 *.jks
 *.keystore
 .idea/
+
+# Local, no versionar (añadido 2026-11-28)
+tapedeck-android/
