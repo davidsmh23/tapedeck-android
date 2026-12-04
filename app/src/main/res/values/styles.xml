@@ -1,10 +1,15 @@
 <resources>
-    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+    <!-- Día/noche según el dispositivo. Importante: con targetSdk >= 33 el WebView decide
+         prefers-color-scheme según si el tema de la app es claro u oscuro; antes era siempre
+         oscuro (Theme.Material) y la web nunca veía el modo claro del móvil. -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">@color/accent</item>
     </style>
-    <style name="ShareTheme" parent="android:Theme.Material.NoActionBar">
+    <style name="ShareTheme" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>

@@ -1,5 +1,12 @@
 <resources>
-    <color name="bg">#0F1113</color>
-    <color name="accent">#E8A33D</color>
-    <color name="icon_bg">#0F1113</color>
+    <!-- claro (el oscuro está en values-night): mismos tonos que la web -->
+    <color name="bg">#F7F7F9</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="text">#14161B</color>
+    <color name="text_dim">#5B606B</color>
+    <color name="danger">#CF2F3A</color>
+    <color name="accent">#E8522A</color>
+    <color name="grad_start">#FF9640</color>
+    <color name="grad_end">#FF4F5E</color>
+    <color name="icon_bg">#121318</color>
 </resources>

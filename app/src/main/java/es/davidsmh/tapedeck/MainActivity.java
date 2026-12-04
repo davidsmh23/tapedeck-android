@@ -20,6 +20,7 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -50,10 +51,10 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor("#0F1113"));
+        root.setBackgroundColor(col(R.color.bg));
 
         web = new WebView(this);
-        web.setBackgroundColor(Color.parseColor("#0F1113"));
+        web.setBackgroundColor(col(R.color.bg));
         web.setVisibility(View.INVISIBLE);
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
 
@@ -73,28 +74,45 @@ public class MainActivity extends Activity {
         } else showLogin(null);
     }
 
+    /** Pantalla de acceso: mismos colores que la web (claro/oscuro segun el dispositivo, values/values-night). */
     private LinearLayout buildLogin() {
         LinearLayout l = new LinearLayout(this);
         l.setOrientation(LinearLayout.VERTICAL);
         l.setGravity(Gravity.CENTER);
-        l.setPadding(dp(32), dp(32), dp(32), dp(32));
-        l.setBackgroundColor(Color.parseColor("#0F1113"));
+        l.setPadding(dp(28), dp(32), dp(28), dp(32));
+        l.setBackgroundColor(col(R.color.bg));
         l.setClickable(true);
+
+        // logotipo: el mismo triangulo del icono sobre un cuadrado redondeado
+        FrameLayout logo = new FrameLayout(this);
+        GradientDrawable lb = new GradientDrawable();
+        lb.setColor(col(R.color.icon_bg));
+        lb.setCornerRadius(dp(26));
+        logo.setBackground(lb);
+        logo.setElevation(dp(6));
+        ImageView mark = new ImageView(this);
+        mark.setImageResource(R.drawable.ic_fg);
+        logo.addView(mark, new FrameLayout.LayoutParams(-1, -1));
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(dp(96), dp(96));
+        llp.bottomMargin = dp(28);
+        l.addView(logo, llp);
 
         TextView title = new TextView(this);
         title.setText("Tapedeck");
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(28);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setTextColor(col(R.color.text));
+        title.setTextSize(32);
+        title.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
+        title.setLetterSpacing(-0.02f);
         title.setGravity(Gravity.CENTER);
         l.addView(title);
 
         TextView sub = new TextView(this);
-        sub.setText("Inicia sesión con tu cuenta de Pocket ID para continuar");
-        sub.setTextColor(Color.parseColor("#9AA3B2"));
+        sub.setText("Tu música, descargada y ordenada.\nInicia sesión con Pocket ID para continuar.");
+        sub.setTextColor(col(R.color.text_dim));
         sub.setTextSize(15);
+        sub.setLineSpacing(0, 1.15f);
         sub.setGravity(Gravity.CENTER);
-        sub.setPadding(0, dp(8), 0, dp(32));
+        sub.setPadding(0, dp(10), 0, dp(36));
         l.addView(sub);
 
         loginBtn = new Button(this);
@@ -102,26 +120,31 @@ public class MainActivity extends Activity {
         loginBtn.setAllCaps(false);
         loginBtn.setTextColor(Color.WHITE);
         loginBtn.setTextSize(16);
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(Color.parseColor("#E8A33D"));
-        g.setCornerRadius(dp(12));
+        loginBtn.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{col(R.color.grad_start), col(R.color.grad_end)});
+        g.setCornerRadius(dp(28));
         loginBtn.setBackground(g);
-        loginBtn.setPadding(dp(24), dp(14), dp(24), dp(14));
+        loginBtn.setStateListAnimator(null);
+        loginBtn.setElevation(dp(4));
         loginBtn.setOnClickListener(v -> {
             showLoading("Redirigiendo a Pocket ID…");
             web.loadUrl(SIGN_IN_URL);
         });
-        l.addView(loginBtn, new LinearLayout.LayoutParams(-1, dp(52)));
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, dp(56));
+        blp.leftMargin = blp.rightMargin = dp(8);
+        l.addView(loginBtn, blp);
 
         spinner = new ProgressBar(this);
+        spinner.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(col(R.color.accent)));
         spinner.setVisibility(View.GONE);
         l.addView(spinner, new LinearLayout.LayoutParams(dp(40), dp(40)));
 
         status = new TextView(this);
-        status.setTextColor(Color.parseColor("#9AA3B2"));
+        status.setTextColor(col(R.color.text_dim));
         status.setTextSize(14);
         status.setGravity(Gravity.CENTER);
-        status.setPadding(0, dp(16), 0, 0);
+        status.setPadding(0, dp(18), 0, 0);
         l.addView(status);
         return l;
     }
@@ -241,6 +264,8 @@ public class MainActivity extends Activity {
         super.onSaveInstanceState(out);
         web.saveState(out);
     }
+
+    private int col(int id) { return getColor(id); }
 
     private int dp(int v) { return Math.round(v * getResources().getDisplayMetrics().density); }
 }
