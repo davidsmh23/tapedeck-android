@@ -23,6 +23,7 @@ import java.util.Scanner;
 
 /** Comprueba la ultima Release publica en GitHub y ofrece instalarla. */
 final class Updater {
+    private static final String DL_PREFIX = "https://github.com/davidsmh23/tapedeck-android/releases/download/";
     private static final String API = "https://api.github.com/repos/davidsmh23/tapedeck-android/releases/latest";
 
     static void check(Activity a) {
@@ -47,7 +48,7 @@ final class Updater {
                     JSONObject o = assets.getJSONObject(i);
                     if (o.getString("name").endsWith(".apk")) { url = o.getString("browser_download_url"); break; }
                 }
-                if (url == null) return;
+                if (url == null || !url.startsWith(DL_PREFIX)) return;   // solo desde el repo oficial
                 final String dl = url;
                 a.runOnUiThread(() -> prompt(a, tag, dl));
             } catch (Exception ignored) { /* sin red o sin releases: no molestar */ }

@@ -14,7 +14,7 @@ public class ShareActivity extends Activity {
         Intent in = getIntent();
         final String url = Api.extractUrl(in.getStringExtra(Intent.EXTRA_TEXT));
         if (url == null) {
-            Toast.makeText(this, "No he encontrado ningún enlace en lo compartido", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "Solo enlaces de YouTube, YouTube Music, SoundCloud o Bandcamp", Toast.LENGTH_LONG).show();
             finish();
             return;
         }

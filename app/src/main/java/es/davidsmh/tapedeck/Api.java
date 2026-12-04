@@ -30,9 +30,28 @@ final class Api {
     static String extractUrl(String text) {
         if (text == null) return null;
         Matcher m = URL_RE.matcher(text);
-        if (!m.find()) return null;
-        return m.group().replaceAll("[)\\].,;]+$", "");
+        while (m.find()) {
+            String u = m.group().replaceAll("[)\\].,;]+$", "");
+            if (isMediaUrl(u)) return u;
+        }
+        return null;
     }
+
+    /** Solo enlaces de música admitidos (el servidor aplica la misma lista). Cualquier app puede
+     *  mandar texto a «Compartir» o abrir MainActivity: así no se encola nada arbitrario. */
+    static boolean isMediaUrl(String url) {
+        if (url == null) return false;
+        try {
+            android.net.Uri u = android.net.Uri.parse(url);
+            String h = u.getHost();
+            if (h == null || !("https".equals(u.getScheme()) || "http".equals(u.getScheme()))) return false;
+            h = h.toLowerCase(java.util.Locale.ROOT);
+            for (String d : MEDIA_DOMAINS) if (h.equals(d) || h.endsWith("." + d)) return true;
+        } catch (Exception ignored) { }
+        return false;
+    }
+
+    private static final String[] MEDIA_DOMAINS = {"youtube.com", "youtu.be", "youtube-nocookie.com", "soundcloud.com", "bandcamp.com"};
 
     /** Encola la descarga en M4A. Llamar fuera del hilo de UI. */
     static int enqueueM4a(String url, String cookie) {

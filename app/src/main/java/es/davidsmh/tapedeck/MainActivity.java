@@ -64,7 +64,7 @@ public class MainActivity extends Activity {
 
         setupWebView();
         if (b == null) Updater.check(this);
-        pendingUrl = getIntent().getStringExtra(EXTRA_PENDING_URL);
+        pendingUrl = safePending(getIntent());
 
         if (b != null) web.restoreState(b);
         else if (hasSession()) {
@@ -222,11 +222,17 @@ public class MainActivity extends Activity {
     @Override
     protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
-        String u = i.getStringExtra(EXTRA_PENDING_URL);
+        String u = safePending(i);
         if (u != null) {
             pendingUrl = u;
             if (hasSession()) flushPending();
         }
+    }
+
+    /** URL pendiente de «Compartir»: se ignora si no es un enlace de música admitido. */
+    private static String safePending(Intent i) {
+        String u = i == null ? null : i.getStringExtra(EXTRA_PENDING_URL);
+        return Api.isMediaUrl(u) ? u : null;
     }
 
     private boolean hasSession() {
